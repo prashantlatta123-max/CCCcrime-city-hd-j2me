@@ -1,0 +1,24 @@
+name: Build Crime City JAR
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+      - name: Compile J2ME JAR
+        run: mvn clean package
+      - name: Upload JAR File
+        uses: actions/upload-artifact@v4
+        with:
+          name: Crime-City-HD-JAR
+          path: target/crime-city-hd-1.0.jar
+          
